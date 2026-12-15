@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Bollywood Music Finder</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="/">♪ <span>Bollywood<span class="accent">Beats</span></span></a>
+  <nav><a href="/">Home</a><a href="/favorites">Favorites</a><a href="/history">History</a></nav>
+</header>
+<main>
+  <section class="hero">
+    <p class="eyebrow">YOUR MOVIE. YOUR SOUNDTRACK.</p>
+    <h1>Find the music<br><span class="accent">behind every movie.</span></h1>
+    <p class="sub">Search a Bollywood movie and discover its music videos.</p>
+    <form id="searchForm" class="searchbar">
+      <span>⌕</span><input id="movieInput" type="text" placeholder="e.g. Yeh Jawaani Hai Deewani" required>
+      <button type="submit">Search <span>→</span></button>
+    </form>
+    <p class="hint">Try: Aashiqui 2 · Rockstar · Kabir Singh · DDLJ</p>
+
+<div style="margin-top: 30px; text-align: center;">
+    <p class="eyebrow">CHALLENGE YOURSELF</p>
+    <h2 style="font-family: 'Playfair Display', serif; margin-bottom: 12px;">
+        How well do you know Bollywood music?
+    </h2>
+    <p class="sub">Play the quiz, test your knowledge and earn points!</p>
+
+    <a href="/quiz" class="play-link"
+       style="display: inline-block; padding: 14px 28px; font-size: 14px;">
+        🎮 Play Bollywood Quiz →
+    </a>
+</div>
+
+  </section>
+
+  <section id="movieSection" class="movie-section hidden">
+    <div id="movieInfo" class="movie-info"></div>
+    <div class="section-heading"><div><p class="eyebrow">SOUNDTRACK DISCOVERY</p><h2>Search results</h2></div><span id="resultCount" class="count"></span></div>
+    <p id="errorMessage" class="message"></p>
+    <div id="songGrid" class="song-grid"></div>
+  </section>
+
+  <section class="lower-grid">
+    <div class="panel">
+      <div class="section-heading"><div><p class="eyebrow">RECENTLY EXPLORED</p><h2>Search history</h2></div><a href="/history">View all →</a></div>
+      {% if history %}{% for item in history %}<div class="history-row"><span>◷</span><div><b>{{ item.movie_name }}</b><small>{{ item.searched_at }}</small></div></div>{% endfor %}
+      {% else %}<p class="muted">Your searched movies will appear here.</p>{% endif %}
+    </div>
+    <div class="panel callout"><p class="eyebrow">MADE FOR MUSIC LOVERS</p><h2>One movie.<br>Many memories.</h2><p>Explore soundtracks, play videos and save the songs you love.</p></div>
+  </section>
+</main>
+<footer>BollywoodBeats · A student project · Music videos are provided by YouTube.</footer>
+<div id="playerModal" class="modal hidden">
+  <div class="modal-card"><button id="closePlayer" class="close">×</button><div id="playerTitle" class="player-title"></div><div class="video-wrap"><iframe id="youtubePlayer" src="" title="YouTube video player" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe></div></div>
+</div>
+<script src="{{ url_for('static', filename='app.js') }}"></script>
+</body></html>

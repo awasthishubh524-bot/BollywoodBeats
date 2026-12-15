@@ -1,0 +1,164 @@
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap');
+:root{--bg:#0b0d12;--panel:#131720;--line:#242a36;--text:#f5f5f2;--muted:#9299a8;--gold:#e9b85b;--gold2:#f4d18d}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font-family:'DM Sans',sans-serif;min-height:100vh}
+.topbar{height:76px;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 max(6%,calc((100% - 1180px)/2));background:#0b0d12}
+.brand{font-weight:700;font-size:20px;display:flex;gap:10px;align-items:center;color:var(--text);text-decoration:none}.brand:first-letter{color:var(--gold)}
+nav{display:flex;gap:28px}nav a{color:#b5bac4;text-decoration:none;font-size:14px}nav a:hover,.section-heading a:hover{color:var(--gold)}
+.accent{color:var(--gold)}main{max-width:1180px;margin:auto;padding:0 24px}.hero{text-align:center;padding:92px 0 66px}.eyebrow{font-size:10px;letter-spacing:2.5px;color:var(--gold);font-weight:700;margin:0 0 14px}
+h1{font:700 clamp(42px,6vw,70px)/1.08 'Playfair Display',serif;margin:0;letter-spacing:-1.5px}.sub{color:var(--muted);margin:20px 0 30px;font-size:15px}
+.searchbar{margin:auto;max-width:650px;height:62px;border:1px solid #363c48;border-radius:12px;background:#151922;display:flex;align-items:center;padding:7px 8px 7px 20px;gap:12px}.searchbar>span{font-size:25px;color:var(--gold)}.searchbar input{flex:1;min-width:0;background:transparent;border:0;outline:0;color:white;font:14px 'DM Sans'}.searchbar button{height:46px;padding:0 22px;border:0;border-radius:8px;background:var(--gold);font-weight:700;cursor:pointer}.searchbar button:hover{background:var(--gold2)}.hint{font-size:11px;color:#737b8a;margin-top:15px}
+.hidden{display:none!important}.movie-section{padding:24px 0 50px}.movie-info{display:flex;gap:22px;align-items:center;padding:20px;background:var(--panel);border:1px solid var(--line);border-radius:14px;margin-bottom:36px}.movie-info img,.poster-placeholder{width:95px;height:135px;object-fit:cover;border-radius:8px;background:#202632}.poster-placeholder{display:grid;place-items:center;font-size:35px;color:var(--gold)}.movie-info h2{font:600 25px 'Playfair Display';margin:0 0 8px}.movie-info p:last-child{font-size:13px;color:var(--muted);line-height:1.6;max-width:750px;margin:0}
+.section-heading{display:flex;align-items:end;justify-content:space-between;margin-bottom:18px}.section-heading h2{font:600 27px 'Playfair Display';margin:0}.count,.section-heading a{color:var(--muted);font-size:12px;text-decoration:none}.song-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}.song-card{background:var(--panel);border:1px solid var(--line);border-radius:12px;overflow:hidden;min-width:0}.thumbnail-button{width:100%;padding:0;border:0;background:#202632;position:relative;cursor:pointer;display:block;aspect-ratio:16/9}.thumbnail-button img{width:100%;height:100%;object-fit:cover;display:block}.play-overlay{position:absolute;inset:0;display:grid;place-items:center;background:#0005;color:white;font-size:28px;opacity:0;transition:.2s}.thumbnail-button:hover .play-overlay{opacity:1}.song-body{padding:13px}.song-body h3{font-size:13px;line-height:1.45;margin:0 0 6px;min-height:38px}.song-body p{font-size:11px;color:var(--muted);margin:0 0 14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.card-actions{display:flex;align-items:center;justify-content:space-between;gap:8px}.play-link,.save-btn,.remove-btn{font-size:11px;border:0;cursor:pointer;text-decoration:none}.play-link{background:var(--gold);color:#17130b;padding:8px 11px;border-radius:6px;font-weight:700}.save-btn,.remove-btn{background:transparent;color:var(--gold);padding:7px 4px}.save-btn:disabled{color:#879080}
+.lower-grid{display:grid;grid-template-columns:1.3fr .7fr;gap:20px;padding:30px 0 70px}.panel{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:24px}.panel .section-heading{margin-bottom:20px}.panel .section-heading h2{font-size:23px}.history-row{display:flex;align-items:center;gap:14px;padding:12px 0;border-top:1px solid var(--line);color:var(--gold)}.history-row div{display:flex;flex-direction:column;gap:4px}.history-row b{font-size:13px;color:var(--text)}.history-row small{font-size:10px;color:var(--muted)}.callout{background:linear-gradient(145deg,#282218,#171922);display:flex;flex-direction:column;justify-content:center}.callout h2{font:600 30px 'Playfair Display';margin:0 0 12px}.callout>p:last-child,.muted{color:var(--muted);font-size:13px;line-height:1.6}
+footer{text-align:center;padding:24px;border-top:1px solid var(--line);color:#707887;font-size:11px}.page{padding-top:65px;min-height:75vh}.page h1{font-size:48px;margin-bottom:28px}.page .song-grid{padding-bottom:50px}.message{color:#f0a6a6;font-size:13px}.loading{grid-column:1/-1;color:var(--gold);padding:25px}
+.modal{position:fixed;inset:0;background:#000c;display:grid;place-items:center;padding:20px;z-index:10}.modal-card{width:min(850px,100%);background:#11151e;border:1px solid var(--line);padding:20px;border-radius:14px;position:relative}.close{position:absolute;right:15px;top:8px;background:none;border:0;color:white;font-size:28px;cursor:pointer}.player-title{font-weight:600;padding:4px 40px 16px 0}.video-wrap{position:relative;padding-bottom:56.25%;height:0}.video-wrap iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+@media(max-width:900px){.song-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.lower-grid{grid-template-columns:1fr}}
+@media(max-width:520px){.topbar{padding:0 18px;height:65px}nav{gap:12px}nav a{font-size:11px}.hero{padding:65px 0 45px}.searchbar{height:56px;padding-left:12px}.searchbar button{padding:0 13px}.song-grid{grid-template-columns:1fr 1fr;gap:10px}.song-body{padding:10px}.song-body h3{font-size:11px}.card-actions{gap:3px}.play-link{padding:7px}.save-btn{font-size:10px}.movie-info{align-items:flex-start;padding:13px;gap:13px}.movie-info img,.poster-placeholder{width:70px;height:100px}.movie-info h2{font-size:19px}.page h1{font-size:40px}}
+
+
+/* ===== BOLLYWOOD QUIZ GAME ===== */
+
+.quiz-container {
+    max-width: 800px;
+    margin: 50px auto;
+    padding: 35px;
+    background: #17152b;
+    color: white;
+    border-radius: 20px;
+    text-align: center;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.4);
+}
+
+.quiz-container h1 {
+    color: #c4a5ff;
+    font-size: 32px;
+    margin-bottom: 10px;
+}
+
+.quiz-container p {
+    color: #c5c1d8;
+}
+
+.quiz-container input {
+    width: 80%;
+    max-width: 400px;
+    padding: 14px;
+    margin: 15px 0;
+    border: 1px solid #6852a8;
+    border-radius: 10px;
+    background: #24213d;
+    color: white;
+    font-size: 16px;
+    outline: none;
+}
+
+.quiz-container button {
+    padding: 13px 25px;
+    margin: 10px;
+    border: none;
+    border-radius: 10px;
+    background: linear-gradient(135deg, #8155e8, #b34be8);
+    color: white;
+    font-size: 15px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.quiz-container button:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 5px 20px rgba(165, 90, 255, 0.4);
+}
+
+.quiz-info {
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin: 25px 0;
+    padding: 15px;
+    background: #25213e;
+    border-radius: 12px;
+    color: #d8c7ff;
+}
+
+#question {
+    font-size: 23px;
+    margin: 25px 0;
+    color: white;
+}
+
+#hint {
+    color: #b99bff;
+    margin-bottom: 20px;
+}
+
+#options {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+}
+
+.quiz-container .quiz-option {
+    width: 100%;
+    margin: 0;
+    background: #302a4e;
+    border: 1px solid #514575;
+}
+
+.quiz-container .quiz-option.selected {
+    background: #7045c5;
+    border: 2px solid #d4baff;
+}
+
+#feedback {
+    font-size: 18px;
+    font-weight: bold;
+    margin: 20px 0;
+}
+
+#leaderboard {
+    margin-top: 40px;
+    padding: 20px;
+    background: #211d38;
+    border-radius: 15px;
+}
+
+#leaderboard h2 {
+    color: #d4baff;
+}
+
+#leaderboard-list {
+    text-align: left;
+    padding-left: 30px;
+    line-height: 2;
+    color: #e0d9f5;
+}
+
+.quiz-container a {
+    color: #c4a5ff;
+    text-decoration: none;
+}
+
+.quiz-container a:hover {
+    text-decoration: underline;
+}
+
+@media (max-width: 600px) {
+    .quiz-container {
+        margin: 15px;
+        padding: 20px;
+    }
+
+    #options {
+        grid-template-columns: 1fr;
+    }
+
+    .quiz-info {
+        justify-content: center;
+    }
+
+    .quiz-container h1 {
+        font-size: 25px;
+    }
+}

@@ -1,0 +1,7 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Favorites · BollywoodBeats</title><link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}"></head>
+<body><header class="topbar"><a class="brand" href="/">♪ <span>Bollywood<span class="accent">Beats</span></span></a><nav><a href="/">Home</a><a href="/favorites">Favorites</a><a href="/history">History</a></nav></header>
+<main class="page"><p class="eyebrow">YOUR COLLECTION</p><h1>Favorite <span class="accent">songs</span></h1><div class="song-grid">
+{% for song in favorites %}<article class="song-card"><img src="{{ song.thumbnail }}" alt=""><div class="song-body"><h3>{{ song.title }}</h3><p>{{ song.channel }} · {{ song.movie_name }}</p><div class="card-actions"><a class="play-link" target="_blank" href="https://www.youtube.com/watch?v={{ song.video_id }}">▶ Play on YouTube</a><button class="remove-btn" data-id="{{ song.id }}">Remove</button></div></div></article>{% else %}<p class="muted">No favorites yet. Search a movie and save songs.</p>{% endfor %}</div></main><footer>BollywoodBeats · A student project</footer>
+<script>
+document.querySelectorAll('.remove-btn').forEach(btn=>btn.addEventListener('click',async()=>{const r=await fetch(`/favorite/${btn.dataset.id}/delete`,{method:'POST'});if(r.ok)location.reload()}));
+</script></body></html>
